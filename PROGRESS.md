@@ -2,7 +2,7 @@
 
 **Phase 1 - AI service development** | 2026-12-30 | [Roadmap](ROADMAP.md) | [Development instructions](AGENTS.md)
 
-**Next task: 1.1.5 - Structured logging.** Awaiting approval.
+**Next step: review the local Phase 1 checkpoint.** Phase 2 has not started. See the [runbook](ai-service/README.md) for reproducible tests.
 
 ## Phase 1 - Module 1.1 - AI service foundation
 
@@ -36,10 +36,30 @@ $python = uv python find --managed-python 3.12
 
 ### 1.1.4 Configuration management
 
-- **Status.** Completed locally on `feature/ai-service-setup`. Committed in `940fd82`.
+- **Status.** Completed on `feature/ai-service-setup`. Committed and pushed in `975a616`.
 - **Work.** Added validated startup settings, optional root .env support and process overrides. FastAPI uses the configured title and debug flag. See the [configuration guide](ai-service/README.md).
 - **Verification.** Hash-checked install and pip check passed. Verified defaults, template, temporary dotenv, process precedence, five invalid settings and rejection of production debug at startup. The first HTTP client failed SSL initialization after the test cleared all environment variables. Preserving system variables fixed the harness. Live /docs, /redoc and /openapi.json returned 200 and the schema reflected the overridden title.
 - **Limitations.** Checks were ad hoc. Pytest coverage is planned for 1.1.7. Next task is 1.1.5, which will apply the validated log level.
+
+## Phase 1 - Remaining implementation
+
+The user approved the remaining Phase 1 implementation together. All rows below are local on `feature/ai-service-setup`, based on `975a616`, with commit pending. Each row leads to the next. See the [service design](docs/architecture/ai-service.md) for operational limits.
+
+| Module | Status | Implementation and verification | Limits |
+| --- | --- | --- | --- |
+| 1.1.5 Logging | Completed | UTC JSON lifecycle events and exception classes. Tested level, redaction and duplicate handlers. | Uvicorn logs separately. |
+| 1.1.6 Health and errors | Completed | GET /health, safe validation errors and 503 on outage. Verified live liveness and simulated error. | Liveness only. |
+| 1.1.7 Tests | Completed | Pytest, offline HTTP fixtures and development lock. Verified settings precedence. | Live checks opt in. |
+| 1.2 Ingestion | Completed | Four live feeds succeeded. Exercised retries, rate limits and source isolation. | Synchronous, feed text only. |
+| 1.3 Processing | Completed | HTML cleanup, date checks, relevance and URL/content grouping. Tested preservation of distinct URLs. | Word overlap can miss paraphrases. |
+| 1.4 Providers | Completed | Local mock and optional LangChain OpenAI selector with validation, retries and usage metadata. Tested mock and invalid selection. | No paid calls tested. |
+| 1.5 Summaries | Completed | Cited excerpts, takeaways, impact guidance, category and scores. Verified insufficient text handling. | Rule-based scores and guidance in mock mode. |
+| 1.6 Vectors | Completed | Local BGE embeddings, optional content schema in PostgreSQL 16 with pgvector. Verified repeat migration, deduplication, persistence and semantic ranking. | Single worker, English model. |
+| 1.7 RAG | Completed | Filtered retrieval and indexed citations. Tested time windows, absent evidence and injected links. | Citation checks establish source provenance only. |
+| 1.8 Agent | Completed | LangGraph planning, retrieval and evidence assembly. Tested clarification, follow-ups and comparisons. | Caller supplies prior question. |
+| 1.9 APIs and testing | Completed | Seven documented paths, Swagger, live server checks and end-to-end tests. | Internal API only, no user authentication. |
+
+**Final verification.** Ruff and pip check passed. The offline suite passed 17 tests with two integration tests skipped. The opt-in run passed all 19 tests with a disposable pgvector database, local embeddings and live OpenAI, Google AI, Hugging Face and arXiv feeds. The Uvicorn smoke test returned 200 for health, documentation, schema, summaries, processing, search, digest and chat. The test server and database stopped. Review and approval remain before saving this checkpoint or starting the backend.
 
 ## Phase 0 - Project initialization
 

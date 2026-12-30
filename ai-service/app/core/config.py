@@ -3,7 +3,7 @@
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field, model_validator
+from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -23,8 +23,20 @@ class Settings(BaseSettings):
     debug: bool = False
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
 
+    database_url: SecretStr | None = None
+    llm_provider: Literal["mock", "openai"] = "mock"
+    openai_api_key: SecretStr | None = None
+    openai_model: str = Field(default="gpt-4o-mini", min_length=1)
+    embedding_mode: Literal["local", "fixture"] = "local"
+
     @model_validator(mode="after")
-    def validate_debug_mode(self) -> "Settings":
+    def validate_runtime(self) -> "Settings":
         if self.debug and self.app_env == "production":
             raise ValueError("DEBUG must be disabled in production")
+        if self.llm_provider == "openai" and not self.openai_api_key:
+            raise ValueError("OpenAI provider requires OPENAI_API_KEY")
+        if self.app_env == "production" and self.embedding_mode == "fixture":
+            raise ValueError("Fixture embeddings are for tests only")
+        if self.app_env == "production" and not self.database_url:
+            raise ValueError("Production requires DATABASE_URL")
         return self

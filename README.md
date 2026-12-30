@@ -2,7 +2,7 @@
 
 An agentic AI intelligence platform that discovers, verifies, summarizes and delivers personalized AI updates using RAG, multi-agent workflows and automated data pipelines.
 
-**Status** - Phase 1, AI service foundation. The [Python package and setup guide](ai-service/README.md) are available. FastAPI now serves API documentation locally. News and chat features are planned.
+**Status** - The [independent Python service](ai-service/README.md) supports RSS ingestion, local vector search, extractive summaries, cited chat and on-demand digests. See the [implementation guide](docs/architecture/ai-service.md). The Java backend and web client are planned.
 
 ## What a daily update will include
 

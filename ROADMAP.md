@@ -1,4 +1,4 @@
-﻿# AI Pulse roadmap
+# AI Pulse roadmap
 
 Use [PROGRESS.md](PROGRESS.md) for current status and evidence. Follow [AGENTS.md](AGENTS.md) before starting work. The [README](README.md) describes the proposed stack. Split each module into small, separately approved tasks. Test as each capability lands and record the results before advancing.
 
@@ -13,6 +13,8 @@ Use [PROGRESS.md](PROGRESS.md) for current status and evidence. Follow [AGENTS.m
 **Completion criteria.** A contributor can locate the next task, explain the service boundaries and follow the Git workflow. Verify the repository layout, links and ignore rules before requesting review.
 
 ## Phase 1 - AI service development
+
+See the [implemented service and validation instructions](ai-service/README.md) and [architecture decisions](docs/architecture/ai-service.md).
 
 - **1.1 Python service foundation.** Set up Python 3.12, a virtual environment, dependency management, FastAPI, Pydantic settings, structured logs, a health endpoint and Pytest.
 - **1.2 News ingestion.** Select reliable sources for AI news, model and tool releases and research papers. Build RSS and permitted API adapters with timeouts, retries and rate limits. Normalize title, description, URL, publication date and source. Respect source terms.
