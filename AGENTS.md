@@ -2,7 +2,7 @@
 
 ## Start every session
 
-1. Read this file, ROADMAP.md and PROGRESS.md. The latter two are scheduled for Phase 0 Task 0.4. Until they exist, use the approved plan, working tree and conversation to establish progress.
+1. Read this file, [ROADMAP.md](ROADMAP.md) and [PROGRESS.md](PROGRESS.md). Check the [architecture](docs/architecture/overview.md) and [Git workflow](docs/git-workflow.md) for relevant decisions.
 2. Run `git rev-parse --show-toplevel`, `git remote -v`, `git status -sb` and `git log -5 --oneline`. Inspect the existing implementation and relevant tests. Preserve local work and completed modules.
 3. Summarize the current state and identify the next incomplete task. Wait for explicit approval before implementing it.
 

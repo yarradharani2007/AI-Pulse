@@ -36,6 +36,13 @@ The last command shows which rule excludes a local environment file. No credenti
 
 Read [the development instructions](AGENTS.md) before contributing. Work on a feature branch and use conventional commits. Keep main stable by reviewing and testing changes before merging a pull request.
 
+## Project documentation
+
+- [Architecture and request flows](docs/architecture/overview.md)
+- [Roadmap and completion criteria](ROADMAP.md)
+- [Progress and next task](PROGRESS.md)
+- [Git workflow and pull requests](docs/git-workflow.md)
+
 ## License
 
 [MIT](LICENSE)
