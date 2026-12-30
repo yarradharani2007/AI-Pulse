@@ -2,4 +2,7 @@
 
 from fastapi import FastAPI
 
-app = FastAPI(title="AI Pulse AI Service", version="0.1.0")
+from app.core.config import Settings
+
+settings = Settings()
+app = FastAPI(title=settings.app_name, version="0.1.0", debug=settings.debug)

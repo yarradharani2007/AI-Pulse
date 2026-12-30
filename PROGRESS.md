@@ -2,7 +2,7 @@
 
 **Phase 1 - AI service development** | 2026-12-30 | [Roadmap](ROADMAP.md) | [Development instructions](AGENTS.md)
 
-**Next task: 1.1.4 - Configuration management.** Awaiting approval.
+**Next task: 1.1.5 - Structured logging.** Awaiting approval.
 
 ## Phase 1 - Module 1.1 - AI service foundation
 
@@ -29,10 +29,17 @@ $python = uv python find --managed-python 3.12
 
 ### 1.1.3 FastAPI application initialization
 
-- **Status.** Completed locally on `feature/ai-service-setup`. Commit pending.
+- **Status.** Completed locally on `feature/ai-service-setup`. Committed in `940fd82`.
 - **Work.** Added the ASGI entry point and locked 14 packages including FastAPI 0.170.7 and Uvicorn 0.58.0. See the [run instructions](ai-service/README.md).
 - **Verification.** Installed with pip hash checking. pip check passed. Started Uvicorn on a temporary loopback port. GET /docs, /redoc and /openapi.json returned 200. Verified documentation markers, title, version against pyproject.toml and empty paths. Server stopped cleanly.
 - **Limitations.** Browser rendering was not tested. Health checks and Pytest remain scheduled for 1.1.6 and 1.1.7. Next task is 1.1.4.
+
+### 1.1.4 Configuration management
+
+- **Status.** Completed locally on `feature/ai-service-setup`. Committed in `940fd82`.
+- **Work.** Added validated startup settings, optional root .env support and process overrides. FastAPI uses the configured title and debug flag. See the [configuration guide](ai-service/README.md).
+- **Verification.** Hash-checked install and pip check passed. Verified defaults, template, temporary dotenv, process precedence, five invalid settings and rejection of production debug at startup. The first HTTP client failed SSL initialization after the test cleared all environment variables. Preserving system variables fixed the harness. Live /docs, /redoc and /openapi.json returned 200 and the schema reflected the overridden title.
+- **Limitations.** Checks were ad hoc. Pytest coverage is planned for 1.1.7. Next task is 1.1.5, which will apply the validated log level.
 
 ## Phase 0 - Project initialization
 

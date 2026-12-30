@@ -32,7 +32,7 @@ git log -3 --oneline
 git check-ignore -v .env
 ```
 
-The last command shows which rule excludes a local environment file. No credentials or environment variables are needed yet. [The environment template](.env.example) will list settings as services are added. Keep real values in a local ignored file or environment variables.
+The last command shows which rule excludes a local environment file. No credentials or environment variables are needed yet. [The environment template](.env.example) lists optional AI service settings. Keep real values in a local ignored file or environment variables.
 
 Read [the development instructions](AGENTS.md) before contributing. Work on a feature branch and use conventional commits. Keep main stable by reviewing and testing changes before merging a pull request.
 

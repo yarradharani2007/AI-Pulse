@@ -42,6 +42,25 @@ Expect 200 for each. Open [Swagger UI](http://127.0.0.1:8000/docs) or [ReDoc](ht
 
 The import should resolve to this directory's app/__init__.py. Python includes the current directory on its import path for this command. Run the service from this directory. No editable installation or credentials are required.
 
+## Configuration
+
+Defaults work without credentials or a file. At startup, process environment variables take precedence over the repository root .env file, which takes precedence over defaults. The path is resolved from app/core/config.py. Restart the server after changes.
+
+| Variable | Default | Accepted values |
+| --- | --- | --- |
+| APP_NAME | AI Pulse AI Service | Nonblank title shown in OpenAPI |
+| APP_ENV | development | development, test, staging, production |
+| DEBUG | false | Boolean. Keep false outside local debugging. Production rejects true. |
+| LOG_LEVEL | INFO | DEBUG, INFO, WARNING, ERROR, CRITICAL. Validated now, applied in Task 1.1.5. |
+
+To customize local settings, copy [the template](../.env.example) to the repository root as .env only if the file does not already exist. Keep it out of Git. Unrelated file keys are ignored so other services can share the file. The API version stays fixed for this release.
+
+From ai-service, verify the resolved title and environment without printing the contents of the file.
+
+```powershell
+.\.venv\Scripts\python.exe -c "from app.main import app, settings; print(app.title, settings.app_env)"
+```
+
 ## Dependency policy
 
 Use pyproject.toml for project metadata and direct dependencies. The project name identifies the service, while `app` is the Python import name. The supported range includes Python 3.12 patch releases. This application runs from source, so there is no package build step.
