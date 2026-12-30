@@ -19,9 +19,10 @@ Use [PROGRESS.md](PROGRESS.md) for current status and evidence. Follow [AGENTS.m
 - **1.3 News processing.** Clean content, validate dates, deduplicate by URL and content, filter irrelevant items and group related developments where useful.
 - **1.4 LLM integration.** Configure interchangeable providers through environment variables. Include a mock, validate structured responses, bound retries and timeouts, and record token usage when available.
 - **1.5 Summarization and classification.** Produce headline, summary, key takeaways, significance, category, relevance score, source URL and publication date. Rank by relevance and importance. Treat retrieved text as untrusted data and check claims against original sources.
-- **1.6 Embeddings and RAG.** Assign schema and migration ownership before Python or Java creates tables. Chunk documents, generate embeddings and store vectors with metadata in PostgreSQL using pgvector. Retrieve semantically relevant passages, cite supporting articles and report insufficient evidence.
-- **1.7 LangGraph agent.** Use a controlled workflow for intent, retrieval decisions, date and topic filters, grounded answers, links and context-aware follow-ups. Prefer deterministic steps where possible.
-- **1.8 AI service APIs.** Document internal request and response contracts for ingestion, processing, summarization, semantic search, conversation and health monitoring.
+- **1.6 Embeddings and vector database.** Assign schema and migration ownership before Python or Java creates tables. Chunk documents, generate embeddings and store vectors with metadata in PostgreSQL using pgvector. Use an AI-owned schema, prevent duplicate embeddings, support semantic search with date and category filters and document local setup.
+- **1.7 RAG pipeline.** Resolve topic and publication window, retrieve and rank passages, build grounded context, verify citations and explain insufficient evidence. Check freshness before describing news as recent.
+- **1.8 LangGraph agent.** Use a controlled workflow for intent, retrieval decisions, date and topic filters, grounded answers, links and context-aware follow-ups. Prefer deterministic steps where possible.
+- **1.9 AI service APIs and testing.** Document internal request and response contracts for ingestion, processing, summarization, semantic search, conversation, daily digest generation and health monitoring. Supply Swagger examples and test ingestion, duplicates, mock providers, retrieval and citations.
 
 **Completion criteria.** Exercise the service independently with an API client and automated tests. Demonstrate ingestion through cited answers with fixtures, including duplicates, provider failures and insufficient evidence, before starting Java.
 
@@ -33,7 +34,7 @@ Use [PROGRESS.md](PROGRESS.md) for current status and evidence. Follow [AGENTS.m
 - **2.4 Application APIs.** Provide latest, trending and category feeds, article details, historical search, bookmarks, chat, history and digests. Validate inputs and standardize filtering, pagination and errors.
 - **2.5 Authentication and authorization.** Implement registration, login, password hashing, Spring Security, JWT handling, session controls, protected routes and per-user access checks.
 - **2.6 Personalization.** Use interests, preferred categories and saved articles for rule-based feeds. Manage notification preferences.
-- **2.7 Scheduling and caching.** Prevent overlapping ingestion jobs, generate daily digests and deliver notifications through an approved provider. Document Redis expiration and invalidation where caching helps.
+- **2.7 Scheduling and caching.** Prevent overlapping ingestion jobs, schedule daily digest generation through the AI service and deliver notifications through an approved provider. Document Redis expiration and invalidation where caching helps.
 - **2.8 Backend testing.** Use JUnit and Mockito for unit, service and controller coverage. Test database integration, AI contracts, authentication and authorization.
 
 **Completion criteria.** Verify the backend independently before frontend work. Show that users can access only their own data and that upstream failures produce predictable API responses.

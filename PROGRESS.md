@@ -1,18 +1,43 @@
 ﻿# AI Pulse progress
 
-**Phase 0 - Project initialization** | 2026-12-30 | [Roadmap](ROADMAP.md) | [Development instructions](AGENTS.md)
+**Phase 1 - AI service development** | 2026-12-30 | [Roadmap](ROADMAP.md) | [Development instructions](AGENTS.md)
 
-**Next step: Phase 0 review.** After review and separate approval, begin Module 1.1 with Python 3.12 environment setup.
+**Next task: 1.1.3 - FastAPI application initialization.** Awaiting approval.
 
-All entries below use branch `chore/project-initialization`. Completed means the task's work and checks are finished. The commit column tracks whether the work has been saved in Git.
+## Phase 1 - Module 1.1 - AI service foundation
+
+### 1.1.1 Python environment setup
+
+- **Status.** Completed locally on `feature/ai-service-setup` from `490c0eb`. Documentation commit pending.
+- **Work.** Used the existing checkout and a stacked branch while Phase 0 awaits merge. Installed Python 3.12.15 with uv alongside the default 3.13.3. From the repository root, recreate the ignored environment with the following PowerShell commands.
+
+```powershell
+$python = uv python find --managed-python 3.12
+& $python -m venv ai-service\.venv
+.\ai-service\.venv\Scripts\python.exe -m pip check
+```
+
+- **Verification.** Confirmed Python 3.12.15, distinct virtual and base prefixes, pip 25.0.1 inside the virtual environment, no broken requirements and Git exclusion of the interpreter. Only pip is installed.
+- **Issues.** No setup blocker. No application or test suite yet. Review against the initialization branch until Phase 0 merges.
+
+### 1.1.2 Project structure and dependency management
+
+- **Status.** Completed locally on `feature/ai-service-setup`. Commit pending.
+- **Work.** Created the app package, Python 3.12 project metadata and [setup guide](ai-service/README.md). Run from source. Generate hashed requirements with uv and install with pip once dependencies exist.
+- **Verification.** Python 3.12.15 imported the local package and parsed the TOML metadata. Offline uv resolution returned zero dependencies. pip check found no broken requirements.
+- **Issues.** No blockers. No application server or automated test suite yet. Next task is 1.1.3.
+
+## Phase 0 - Project initialization
+
+Phase 0 entries use branch `chore/project-initialization`. Completed means the task's work and checks are finished. The commit column tracks whether the work has been saved in Git.
 
 | Phase 0 module | Status | Commit | Next task |
 | --- | --- | --- | --- |
 | 0.1 Repository setup | Completed | Existing baseline `4d9e397`, no new commit | 0.2 |
 | 0.2 Repository structure | Completed | `a7168a8` | 0.3 |
 | 0.3 Project instructions | Completed | `a8bb7ff` | 0.4 |
-| 0.4 Planning and tracking | Completed | Phase 0 documentation checkpoint | 0.5 |
-| 0.5 Architecture and Git workflow | Completed | Phase 0 documentation checkpoint | 1.1 after Phase 0 review |
+| 0.4 Planning and tracking | Completed | `490c0eb` | 0.5 |
+| 0.5 Architecture and Git workflow | Completed | `490c0eb` | 1.1.1 |
 
 ## 0.1 Repository setup
 
@@ -36,7 +61,7 @@ All entries below use branch `chore/project-initialization`. Completed means the
 
 - **Work.** Mapped Phases 0 through 8 in ROADMAP.md and backfilled the Phase 0 records here.
 - **Verification.** Checked phase and module numbering, completion criteria, local links, whitespace and recorded Git history. No runnable application exists yet.
-- **Issues.** Record the Task 0.4 commit hash at the next approved documentation update once available.
+- **Issues.** Commit recorded above.
 
 ## 0.5 Architecture and Git workflow
 

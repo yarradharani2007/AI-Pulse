@@ -2,7 +2,7 @@
 
 An agentic AI intelligence platform that discovers, verifies, summarizes and delivers personalized AI updates using RAG, multi-agent workflows and automated data pipelines.
 
-**Status** — Phase 0, project initialization. The repository contains Git ignore rules, an environment template and project documentation. All application features below are planned. There is no runnable service yet.
+**Status** - Phase 1, AI service foundation. The [Python package and setup guide](ai-service/README.md) are available. The HTTP server and application features are planned.
 
 ## What a daily update will include
 
@@ -24,7 +24,7 @@ Retrieval-augmented generation (RAG) will use article embeddings to find relevan
 
 ## Working with the repository
 
-Only Git is needed for the current phase. To inspect an existing checkout, run these commands from the repository root.
+Git is sufficient to inspect the repository. Use Python 3.12 for the AI service. To inspect an existing checkout, run these commands from the repository root.
 
 ```powershell
 git status --short --branch
