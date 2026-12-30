@@ -1,14 +1,14 @@
-﻿# AI Pulse progress
+# AI Pulse progress
 
 **Phase 1 - AI service development** | 2026-12-30 | [Roadmap](ROADMAP.md) | [Development instructions](AGENTS.md)
 
-**Next task: 1.1.3 - FastAPI application initialization.** Awaiting approval.
+**Next task: 1.1.4 - Configuration management.** Awaiting approval.
 
 ## Phase 1 - Module 1.1 - AI service foundation
 
 ### 1.1.1 Python environment setup
 
-- **Status.** Completed locally on `feature/ai-service-setup` from `490c0eb`. Documentation commit pending.
+- **Status.** Completed locally on `feature/ai-service-setup` from `490c0eb`. Committed in `98053f0`.
 - **Work.** Used the existing checkout and a stacked branch while Phase 0 awaits merge. Installed Python 3.12.15 with uv alongside the default 3.13.3. From the repository root, recreate the ignored environment with the following PowerShell commands.
 
 ```powershell
@@ -22,10 +22,17 @@ $python = uv python find --managed-python 3.12
 
 ### 1.1.2 Project structure and dependency management
 
-- **Status.** Completed locally on `feature/ai-service-setup`. Commit pending.
+- **Status.** Completed locally on `feature/ai-service-setup`. Committed in `98053f0`.
 - **Work.** Created the app package, Python 3.12 project metadata and [setup guide](ai-service/README.md). Run from source. Generate hashed requirements with uv and install with pip once dependencies exist.
 - **Verification.** Python 3.12.15 imported the local package and parsed the TOML metadata. Offline uv resolution returned zero dependencies. pip check found no broken requirements.
 - **Issues.** No blockers. No application server or automated test suite yet. Next task is 1.1.3.
+
+### 1.1.3 FastAPI application initialization
+
+- **Status.** Completed locally on `feature/ai-service-setup`. Commit pending.
+- **Work.** Added the ASGI entry point and locked 14 packages including FastAPI 0.170.7 and Uvicorn 0.58.0. See the [run instructions](ai-service/README.md).
+- **Verification.** Installed with pip hash checking. pip check passed. Started Uvicorn on a temporary loopback port. GET /docs, /redoc and /openapi.json returned 200. Verified documentation markers, title, version against pyproject.toml and empty paths. Server stopped cleanly.
+- **Limitations.** Browser rendering was not tested. Health checks and Pytest remain scheduled for 1.1.6 and 1.1.7. Next task is 1.1.4.
 
 ## Phase 0 - Project initialization
 

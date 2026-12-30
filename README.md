@@ -1,8 +1,8 @@
-﻿# AI Pulse
+# AI Pulse
 
 An agentic AI intelligence platform that discovers, verifies, summarizes and delivers personalized AI updates using RAG, multi-agent workflows and automated data pipelines.
 
-**Status** - Phase 1, AI service foundation. The [Python package and setup guide](ai-service/README.md) are available. The HTTP server and application features are planned.
+**Status** - Phase 1, AI service foundation. The [Python package and setup guide](ai-service/README.md) are available. FastAPI now serves API documentation locally. News and chat features are planned.
 
 ## What a daily update will include
 
