@@ -1,89 +1,683 @@
 # AI Pulse roadmap
 
-Use [PROGRESS.md](PROGRESS.md) for current status and evidence. Follow [AGENTS.md](AGENTS.md) before starting work. The [README](README.md) describes the proposed stack. Split each module into small, separately approved tasks. Test as each capability lands and record the results before advancing.
+See [progress](PROGRESS.md) for historical work. Boxes track acceptance under the revised scope.
 
-## Phase 0 - Project initialization
+Implement the complete project in exactly five main phases.
 
-- **0.1 Repository setup.** Verify the Git root, preserve existing history, connect origin and isolate work on a feature branch.
-- **0.2 Repository structure.** Add ignore rules and a safe environment template. Introduce service directories when they have content.
-- **0.3 Project instructions.** Document the product, service boundaries and permanent engineering rules.
-- **0.4 Planning and tracking.** Map the phases and record completed work, verification and the next task.
-- **0.5 Architecture and Git workflow.** Document service responsibilities and data flow under docs/architecture/. Explain branches, conventional commits, pull requests and review in docs/git-workflow.md. Validate initialization.
+Phase 0 is already completed.
 
-**Completion criteria.** A contributor can locate the next task, explain the service boundaries and follow the Git workflow. Verify the repository layout, links and ignore rules before requesting review.
+---
 
-## Phase 1 - AI service development
+## Phase 1 — AI Intelligence Service and Data Intelligence
 
-See the [implemented service and validation instructions](ai-service/README.md) and [architecture decisions](docs/architecture/ai-service.md).
+Build and validate the core AI system independently before developing the Application Backend Service.
 
-- **1.1 Python service foundation.** Set up Python 3.12, a virtual environment, dependency management, FastAPI, Pydantic settings, structured logs, a health endpoint and Pytest.
-- **1.2 News ingestion.** Select reliable sources for AI news, model and tool releases and research papers. Build RSS and permitted API adapters with timeouts, retries and rate limits. Normalize title, description, URL, publication date and source. Respect source terms.
-- **1.3 News processing.** Clean content, validate dates, deduplicate by URL and content, filter irrelevant items and group related developments where useful.
-- **1.4 LLM integration.** Configure interchangeable providers through environment variables. Include a mock, validate structured responses, bound retries and timeouts, and record token usage when available.
-- **1.5 Summarization and classification.** Produce headline, summary, key takeaways, significance, category, relevance score, source URL and publication date. Rank by relevance and importance. Treat retrieved text as untrusted data and check claims against original sources.
-- **1.6 Embeddings and vector database.** Assign schema and migration ownership before Python or Java creates tables. Chunk documents, generate embeddings and store vectors with metadata in PostgreSQL using pgvector. Use an AI-owned schema, prevent duplicate embeddings, support semantic search with date and category filters and document local setup.
-- **1.7 RAG pipeline.** Resolve topic and publication window, retrieve and rank passages, build grounded context, verify citations and explain insufficient evidence. Check freshness before describing news as recent.
-- **1.8 LangGraph agent.** Use a controlled workflow for intent, retrieval decisions, date and topic filters, grounded answers, links and context-aware follow-ups. Prefer deterministic steps where possible.
-- **1.9 AI service APIs and testing.** Document internal request and response contracts for ingestion, processing, summarization, semantic search, conversation, daily digest generation and health monitoring. Supply Swagger examples and test ingestion, duplicates, mock providers, retrieval and citations.
+- [x] **1.1 — AI service foundation**
 
-**Completion criteria.** Exercise the service independently with an API client and automated tests. Demonstrate ingestion through cited answers with fixtures, including duplicates, provider failures and insufficient evidence, before starting Java.
+  - Inspect the existing repository.
+  - Review completed Phase 0 work.
+  - Define architecture and service boundaries.
+  - Initialize the AI Service.
+  - Configure Python dependencies.
+  - Implement environment configuration.
+  - Add structured logging.
+  - Add health endpoints.
+  - Establish the initial test framework.
+  - Set up local PostgreSQL and pgvector development infrastructure.
 
-## Phase 2 - Backend development
+- [ ] **1.2 — AI database foundation**
 
-- **2.1 Spring Boot foundation.** Configure Java 21, Maven, packages, profiles, environment settings, global exception handling, logging, health and Swagger/OpenAPI.
-- **2.2 Database design.** Model users, articles, categories, sources, preferences, saved articles, conversations, messages and digests. Explain relationships, normalization, indexes and constraints. Version migrations within the agreed ownership boundaries.
-- **2.3 AI integration.** Build a reusable HTTP client with contract validation, timeouts, failure handling and safe retries. Prevent duplicate processing.
-- **2.4 Application APIs.** Provide latest, trending and category feeds, article details, historical search, bookmarks, chat, history and digests. Validate inputs and standardize filtering, pagination and errors.
-- **2.5 Authentication and authorization.** Implement registration, login, password hashing, Spring Security, JWT handling, session controls, protected routes and per-user access checks.
-- **2.6 Personalization.** Use interests, preferred categories and saved articles for rule-based feeds. Manage notification preferences.
-- **2.7 Scheduling and caching.** Prevent overlapping ingestion jobs, schedule daily digest generation through the AI service and deliver notifications through an approved provider. Document Redis expiration and invalidation where caching helps.
-- **2.8 Backend testing.** Use JUnit and Mockito for unit, service and controller coverage. Test database integration, AI contracts, authentication and authorization.
+  - Design the AI database.
+  - Configure SQLAlchemy.
+  - Configure Alembic.
+  - Implement source and article models.
+  - Add initial migrations.
+  - Create database integration tests.
 
-**Completion criteria.** Verify the backend independently before frontend work. Show that users can access only their own data and that upstream failures produce predictable API responses.
+- [ ] **1.3 — Source ingestion**
 
-## Phase 3 - Frontend development
+  - Implement source adapter interfaces.
+  - Verify official source endpoints.
+  - Implement at least three working source adapters.
+  - Implement asynchronous fetching.
+  - Add timestamp normalization.
+  - Persist articles and fetch history.
+  - Test source failures and retries.
 
-- **3.1 React foundation.** Set up TypeScript, Vite, Tailwind CSS, React Router, reusable components and a consistent design system.
-- **3.2 News dashboard.** Build responsive views for today's news, trending stories, models, tools and research with category filters and search.
-- **3.3 Article experience.** Display summaries, takeaways, significance, dates, original links, related stories and bookmarks.
-- **3.4 Chat.** Support suggested questions, history, citations, loading and errors. Add streaming if the agreed API supports it.
-- **3.5 Accounts and preferences.** Build registration, login, profile, topic preferences, saved articles and personalized dashboards.
-- **3.6 API integration.** Use a reusable Spring Boot client and TanStack Query. Cover loading, empty and error states. Test responsiveness, accessibility and usability.
+- [ ] **1.4 — Content processing and duplicate detection**
 
-**Completion criteria.** Verify key journeys with Vitest and Playwright. Confirm browser requests go through Spring Boot and that readers can follow citations to their sources.
+  - Clean and normalize content.
+  - Normalize URLs.
+  - Implement exact duplicate detection.
+  - Implement near-duplicate detection.
+  - Implement news event grouping.
+  - Add database uniqueness constraints.
+  - Test repeated and concurrent ingestion.
 
-## Phase 4 - Complete system testing
+- [ ] **1.5 — LLM and embedding providers**
 
-- **4.1 Integration.** Run Python and Java unit and integration suites, React component tests, API contracts and end-to-end journeys.
-- **4.2 AI evaluation.** Build a small dataset with expected outcomes for retrieval, grounded answers, citation correctness, duplicates, missing evidence and prompt-injection resistance.
-- **4.3 Reliability and access.** Exercise authentication, authorization, rate limiting, performance and recovery from failures.
+  - Implement provider interfaces.
+  - Add mock providers.
+  - Add configurable LLM providers.
+  - Add local embedding support.
+  - Implement structured output validation.
+  - Add usage tracking and token budgets.
 
-**Completion criteria.** Record expected and actual outcomes, regressions and unresolved risks. Base readiness claims on executed checks.
+- [ ] **1.6 — Embeddings and vector storage**
 
-## Phase 5 - Docker and containerization
+  - Implement document chunking.
+  - Generate embeddings.
+  - Persist vectors in pgvector.
+  - Implement embedding versioning.
+  - Support incremental reprocessing.
+  - Test vector storage and retrieval.
 
-- **5.1 Images.** Explain and build a Dockerfile for each service.
-- **5.2 Local stack.** Configure Docker Compose, PostgreSQL with pgvector, Redis, networking, health checks, persistent volumes and secure environment settings. Explain service discovery and communication.
+- [ ] **1.7 — Hybrid RAG**
 
-**Completion criteria.** Start the complete stack locally with Compose, check service health and connectivity, and verify persistence across restarts.
+  - Implement full-text search.
+  - Implement vector similarity search.
+  - Add metadata filters.
+  - Implement Reciprocal Rank Fusion.
+  - Add relevance validation.
+  - Add recency-aware ranking.
+  - Implement evidence selection and citations.
 
-## Phase 6 - CI/CD
+- [ ] **1.8 — Structured summarization**
 
-- **6.1 Pull requests.** Introduce GitHub Actions incrementally for Python lint and tests, Java build and tests, frontend lint, tests and build, Docker image builds and dependency and security checks.
-- **6.2 Delivery.** Explain triggers, jobs and failure reporting. Add a deployment workflow only after approval of the deployment strategy.
+  - Implement article summaries.
+  - Implement event-level summaries.
+  - Validate structured outputs.
+  - Preserve source evidence.
+  - Add summary caching and versioning.
 
-**Completion criteria.** Demonstrate pull request checks and actionable failures. Keep production deployment disabled unless explicitly authorized.
+- [ ] **1.9 — LangGraph agent**
 
-## Phase 7 - Deployment
+  - Implement query classification.
+  - Implement read-only tools.
+  - Implement retrieval workflows.
+  - Add grounded response generation.
+  - Add citation validation.
+  - Implement streaming support.
+  - Add prompt injection protection.
 
-- **7.1 Provider selection.** Compare costs, free tiers, database and vector support, scheduling, service connectivity and scaling. Obtain approval before creating resources or incurring costs.
-- **7.2 Rollout.** Configure production secrets, PostgreSQL, Redis, the three services, HTTPS, CORS, logs and health monitoring. Obtain deployment approval before rollout.
+- [ ] **1.10 — AI tool catalog and digest intelligence**
 
-**Completion criteria.** Record post-deployment smoke tests for service health, authenticated access, news and cited answers on the approved environment.
+  - Implement verified AI tool and model catalog.
+  - Implement tool search and comparison.
+  - Implement daily and weekly digest generation logic.
+  - Implement hierarchical summarization for long catch-up periods.
+  - Expose authenticated internal AI APIs.
 
-## Phase 8 - Final documentation and release
+### Phase 1 acceptance criteria
 
-- **8.1 Handoff.** Complete the README, architecture, AI workflows, API contracts, schema, setup, deployment, security considerations, limitations and UI screenshots.
-- **8.2 Release.** Prepare GitHub release notes and review the version and target commit. Obtain approval before tagging or publishing.
+  - AI Service runs independently.
+  - At least three verified sources work.
+  - Article metadata is accurately stored.
+  - Repeated ingestion does not create duplicates.
+  - News event grouping preserves source references.
+  - Embeddings are generated and stored.
+  - Hybrid retrieval returns relevant evidence.
+  - Structured summaries contain valid citations.
+  - LangGraph answers supported questions.
+  - Unsupported questions do not produce fabricated answers.
+  - Tool catalog information includes verification metadata.
+  - Core tests run without paid AI calls.
+  - Internal API contracts are documented.
 
-**Completion criteria.** Verify setup from the documentation, reconcile limitations with test results and record the approved release and tag when published.
+Use manual or CLI-based pipeline execution before introducing full asynchronous scheduling.
+
+Stop after Phase 1 and wait for my approval.
+
+---
+
+## Phase 2 — Application Backend and Event-Driven Architecture
+
+- [ ] **2.1 — Application backend foundation**
+
+  - Initialize the second FastAPI service.
+  - Configure dependencies.
+  - Implement environment settings.
+  - Configure structured logging.
+  - Add health endpoints.
+  - Establish service boundaries.
+
+- [ ] **2.2 — Application database and authentication**
+
+  - Design the application database.
+  - Configure SQLAlchemy and Alembic.
+  - Implement user models.
+  - Implement registration and login.
+  - Implement JWT authentication.
+  - Implement refresh token rotation and revocation.
+  - Add authorization tests.
+
+- [ ] **2.3 — Internal service communication**
+
+  - Implement authenticated AI Service clients.
+  - Define internal API contracts.
+  - Configure timeouts and connection pooling.
+  - Implement bounded retries.
+  - Propagate correlation IDs.
+  - Implement failure handling.
+  - Add service contract tests.
+
+- [ ] **2.4 — RabbitMQ and Celery infrastructure**
+
+  - Configure RabbitMQ.
+  - Configure service-owned Celery workers.
+  - Define queues and routing.
+  - Configure Celery Beat.
+  - Implement task retry policies.
+  - Implement dead-letter handling.
+  - Add worker health and backlog visibility.
+
+- [ ] **2.5 — Event-driven AI processing**
+
+  - Convert validated manual ingestion workflows into background tasks.
+  - Implement domain events.
+  - Implement transactional outbox publishing.
+  - Implement idempotent consumers.
+  - Implement failure recovery.
+  - Prevent duplicate processing.
+  - Test worker crashes and message redelivery.
+
+- [ ] **2.6 — Redis and API performance**
+
+  - Configure Redis.
+  - Implement cache-aside caching.
+  - Implement cache invalidation.
+  - Add rate limiting.
+  - Add safe distributed coordination.
+  - Implement graceful degradation.
+
+- [ ] **2.7 — News and digest APIs**
+
+  - Implement public news APIs.
+  - Implement search and filtering.
+  - Implement cursor-based pagination.
+  - Implement bookmark APIs.
+  - Implement daily and weekly digest scheduling.
+  - Implement digest retrieval APIs.
+
+- [ ] **2.8 — Chat backend**
+
+  - Implement chat sessions.
+  - Implement message persistence.
+  - Connect to the LangGraph agent.
+  - Implement authenticated streaming.
+  - Handle partial responses and failed generations.
+  - Enforce user resource ownership.
+
+- [ ] **2.9 — Catch Me Up**
+
+  - Implement activity checkpoints.
+  - Implement missed-update selection through the AI Service.
+  - Implement catch-up snapshots.
+  - Implement asynchronous generation.
+  - Implement status APIs.
+  - Implement explicit acknowledgment.
+  - Handle concurrent sessions and late-discovered articles.
+
+- [ ] **2.10 — Notification system**
+
+  - Implement notification persistence.
+  - Consume published update events.
+  - Implement notification workers.
+  - Implement read and unread status.
+  - Implement SSE notification streaming.
+  - Implement browser push backend.
+  - Implement throttling and duplicate prevention.
+  - Handle expired subscriptions.
+
+### Phase 2 acceptance criteria
+
+  - Both FastAPI services run independently.
+  - Services communicate through authenticated APIs and events.
+  - Each service accesses only its own database.
+  - Users can register and log in securely.
+  - Scheduled ingestion runs automatically.
+  - AI processing runs asynchronously.
+  - Failed tasks can be retried safely.
+  - Outbox recovery works after process failures.
+  - Duplicate events do not create duplicate notifications.
+  - News, search and digest APIs work.
+  - Chat sessions and streaming work.
+  - Catch-up sessions preserve unacknowledged updates.
+  - Notification history and real-time delivery work.
+  - Backend integration and contract tests pass.
+
+Stop after Phase 2 and wait for my approval.
+
+---
+
+## Phase 3 — Frontend and Complete Application Integration
+
+- [ ] **3.1 — Frontend foundation**
+
+  - Initialize React and TypeScript.
+  - Configure Vite and Tailwind CSS.
+  - Configure React Router.
+  - Configure TanStack Query.
+  - Establish reusable UI components.
+  - Configure frontend environment variables.
+
+- [ ] **3.2 — Authentication interface**
+
+  - Registration.
+  - Login.
+  - Session handling.
+  - Protected routes.
+  - Secure refresh behavior.
+  - Logout.
+
+- [ ] **3.3 — Dashboard and news feed**
+
+  - Latest developments.
+  - News cards.
+  - Category filters.
+  - Source filters.
+  - Date filters.
+  - Search.
+  - Pagination.
+  - Loading and error states.
+
+- [ ] **3.4 — Update details and digests**
+
+  - Structured summaries.
+  - Source citations.
+  - Related updates.
+  - Daily briefing.
+  - Weekly briefing.
+  - Digest history.
+
+- [ ] **3.5 — AI assistant interface**
+
+  - Chat layout.
+  - Streaming responses.
+  - Conversation history.
+  - Suggested questions.
+  - Clickable citations.
+  - Error handling.
+
+- [ ] **3.6 — AI tool and model catalog**
+
+  - Tool search.
+  - Capability filters.
+  - Verified model information.
+  - Tool comparison.
+  - Official documentation links.
+
+- [ ] **3.7 — Catch Me Up interface**
+
+  - Missed update count.
+  - Date range.
+  - Generation status.
+  - Consolidated briefing.
+  - Important developments.
+  - Acknowledge functionality.
+
+- [ ] **3.8 — Notifications and PWA**
+
+  - Notification center.
+  - Unread count.
+  - SSE integration.
+  - Service worker.
+  - Browser push subscription.
+  - Notification settings.
+  - Reconnection and recovery behavior.
+
+- [ ] **3.9 — Bookmarks, settings and UI improvements**
+
+  - Saved updates.
+  - Account settings.
+  - Responsive layouts.
+  - Accessibility.
+  - Keyboard navigation.
+  - Empty states.
+  - Error boundaries.
+
+- [ ] **3.10 — Complete integration**
+
+  - Connect all frontend modules to public backend APIs.
+  - Remove temporary mock UI data.
+  - Validate authentication flows.
+  - Validate streaming flows.
+  - Validate notification delivery.
+  - Add frontend component and integration tests.
+
+### Phase 3 acceptance criteria
+
+  - Users can register and log in.
+  - Users can browse and search updates.
+  - Original source references are accessible.
+  - Daily and weekly digests are available.
+  - AI chat streams grounded answers.
+  - Tool catalog and comparison functionality work.
+  - Returning users can view and acknowledge missed updates.
+  - Notifications appear in real time.
+  - Browser push works in supported environments.
+  - Bookmarks work.
+  - Frontend and backend are fully integrated.
+  - Responsive and accessible layouts are implemented.
+
+Stop after Phase 3 and wait for my approval.
+
+---
+
+## Phase 4 — Testing, AI Evaluation, Security and Optimization
+
+Testing must occur throughout all earlier phases. This phase focuses on comprehensive system validation.
+
+- [ ] **4.1 — Unit testing**
+
+Cover:
+
+  - Source adapters.
+  - URL normalization.
+  - Timestamp processing.
+  - Duplicate detection.
+  - Event grouping.
+  - Chunking.
+  - Embedding provider interfaces.
+  - Retrieval ranking.
+  - Summary validation.
+  - Authentication.
+  - Catch-up calculations.
+  - Notification logic.
+
+- [ ] **4.2 — Integration testing**
+
+Use real local infrastructure or isolated test containers where appropriate.
+
+Test:
+
+  - PostgreSQL.
+  - pgvector.
+  - RabbitMQ.
+  - Redis.
+  - Celery.
+  - Alembic migrations.
+  - Internal REST communication.
+  - Event contracts.
+  - Transactional outbox.
+  - Idempotent consumers.
+  - Authentication flows.
+
+- [ ] **4.3 — RAG and agent evaluation**
+
+Create a version-controlled evaluation dataset containing:
+
+  - Date-specific questions.
+  - Exact model-name queries.
+  - Semantic queries.
+  - Tool comparison questions.
+  - Unsupported questions.
+  - Conflicting evidence.
+  - Stale information.
+  - Invalid citation scenarios.
+  - Prompt injection inside retrieved articles.
+
+Evaluate:
+
+  - Retrieval Recall@K.
+  - Mean Reciprocal Rank where applicable.
+  - Answer relevance.
+  - Groundedness.
+  - Citation validity.
+  - Citation support.
+  - Temporal accuracy.
+  - Appropriate refusal when evidence is insufficient.
+  - Response latency.
+  - Token usage.
+
+Compare vector-only, keyword-only and hybrid retrieval using the same dataset.
+
+Document actual evaluation results and limitations.
+
+Do not invent benchmark results.
+
+- [ ] **4.4 — Failure recovery testing**
+
+Test:
+
+  - External source failure.
+  - AI Service unavailability.
+  - Application Backend failure.
+  - RabbitMQ unavailability.
+  - Worker crashes.
+  - Message redelivery.
+  - Outbox publisher crashes.
+  - Redis unavailability.
+  - LLM provider failure.
+  - Invalid LLM output.
+  - Duplicate events.
+  - Concurrent ingestion.
+  - Concurrent user sessions.
+  - Notification delivery failures.
+  - Expired push subscriptions.
+
+- [ ] **4.5 — Security testing**
+
+Validate:
+
+  - Authentication and authorization.
+  - Cross-user resource access prevention.
+  - Refresh token security.
+  - SSRF protection.
+  - Input validation.
+  - Prompt injection protection.
+  - Rate limiting.
+  - Secret management.
+  - Dependency vulnerabilities.
+  - Internal service authentication.
+  - SSE authentication.
+  - Secure browser token handling.
+
+- [ ] **4.6 — End-to-end testing**
+
+Use Playwright to test:
+
+  - Registration and login.
+  - News browsing.
+  - Search.
+  - Bookmarking.
+  - Chat.
+  - Catch Me Up.
+  - Notification workflows.
+  - Logout.
+
+Use mock AI providers where appropriate for deterministic tests.
+
+- [ ] **4.7 — Performance and optimization**
+
+Measure:
+
+  - API response latency.
+  - Retrieval latency.
+  - Chat time to first token.
+  - Worker throughput.
+  - Queue backlog.
+  - Cache hit rate.
+  - Database query performance.
+  - Resource consumption.
+  - LLM token usage.
+
+Use Locust or k6 for controlled load testing.
+
+Optimize measured bottlenecks rather than applying premature optimizations.
+
+### Phase 4 acceptance criteria
+
+  - Critical unit tests pass.
+  - Integration tests pass.
+  - Service contract tests pass.
+  - End-to-end tests pass.
+  - AI evaluation results are documented.
+  - Failure recovery behavior is verified.
+  - Critical security issues are resolved.
+  - Performance measurements are documented.
+  - Known limitations are explicitly recorded.
+
+Stop after Phase 4 and wait for my approval.
+
+---
+
+## Phase 5 — Docker, CI/CD, Deployment and Observability
+
+- [ ] **5.1 — Production containerization**
+
+Create independent production-oriented Dockerfiles for:
+
+  - AI Intelligence Service.
+  - Application Backend Service.
+  - Frontend.
+
+Configure appropriate worker and scheduler processes.
+
+Use:
+
+  - Multi-stage builds where beneficial.
+  - Non-root containers where practical.
+  - Minimal compatible base images.
+  - Dependency caching.
+  - Health checks.
+  - Graceful shutdown.
+  - Environment-based configuration.
+
+- [ ] **5.2 — Complete Docker Compose environment**
+
+Configure:
+
+  - Frontend.
+  - Application Backend.
+  - AI Intelligence Service.
+  - PostgreSQL with pgvector.
+  - RabbitMQ.
+  - Redis.
+  - AI Celery workers.
+  - Application Celery workers.
+  - Scheduler processes.
+  - Outbox publishers where required.
+
+Use persistent volumes.
+
+Use private internal networks.
+
+Expose only necessary public ports.
+
+Ensure service startup handles dependency readiness correctly.
+
+Document database initialization and migration commands.
+
+Provide a reliable local startup workflow.
+
+- [ ] **5.3 — GitHub Actions CI**
+
+Implement workflows for:
+
+  - Python linting.
+  - Python type checking.
+  - AI Service tests.
+  - Application Backend tests.
+  - Frontend linting.
+  - Frontend tests.
+  - Service contract validation.
+  - Integration tests.
+  - Dependency vulnerability scanning.
+  - Secret scanning.
+  - Docker image builds.
+
+Use path-based workflow optimization where appropriate.
+
+Do not require paid LLM calls in CI.
+
+- [ ] **5.4 — Observability**
+
+Implement:
+
+  - Structured logs.
+  - Correlation IDs.
+  - Service health checks.
+  - Request latency metrics.
+  - Error rate metrics.
+  - Queue backlog metrics.
+  - Worker task metrics.
+  - Ingestion success and failure metrics.
+  - Notification delivery metrics.
+  - Cache hit metrics.
+  - LLM usage metrics.
+  - Distributed tracing where practical.
+
+Do not log sensitive credentials or private data.
+
+Keep monitoring infrastructure proportional to project requirements.
+
+- [ ] **5.5 — Deployment planning**
+
+Evaluate suitable deployment options based on:
+
+  - Infrastructure cost.
+  - PostgreSQL and pgvector support.
+  - RabbitMQ support.
+  - Redis support.
+  - Worker hosting.
+  - Persistent storage.
+  - Networking.
+  - HTTPS.
+  - Resource requirements.
+  - Operational complexity.
+
+Explain estimated infrastructure requirements and costs before selecting a provider.
+
+Do not deploy to paid infrastructure without approval.
+
+- [ ] **5.6 — Deployment and recovery**
+
+After approval:
+
+  - Configure production environment variables.
+  - Configure HTTPS.
+  - Configure database migrations.
+  - Configure persistent storage.
+  - Configure backups.
+  - Deploy approved services.
+  - Execute deployment smoke tests.
+  - Validate application functionality.
+  - Document rollback procedures.
+  - Document database backup and restore.
+  - Verify recovery procedures where practical.
+
+Do not execute destructive production migrations automatically.
+
+- [ ] **5.7 — Final documentation and release**
+
+Complete:
+
+  - README.
+  - Setup instructions.
+  - Architecture documentation.
+  - API documentation.
+  - Database diagrams.
+  - RAG documentation.
+  - Event flow documentation.
+  - Security documentation.
+  - Testing results.
+  - Deployment instructions.
+  - Troubleshooting guide.
+  - Known limitations.
+  - Future enhancements.
+  - Final project demonstration workflow.
+
+### Phase 5 acceptance criteria
+
+  - The complete application runs locally through documented Docker Compose commands.
+  - Services can be built independently.
+  - CI workflows execute successfully.
+  - Health checks and monitoring are available.
+  - Secrets are managed securely.
+  - Deployment instructions are reproducible.
+  - Backup and rollback procedures are documented.
+  - Approved deployment passes smoke tests.
+  - Final documentation accurately reflects the implementation.
+
+Stop after Phase 5 and provide the final project completion report.

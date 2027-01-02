@@ -1,4 +1,4 @@
-﻿# AI Pulse internal service
+# AI Pulse internal service
 
 Python 3.12, FastAPI, LangGraph and local embeddings. See the [project](../README.md) and [design decisions](../docs/architecture/ai-service.md). Use one process on loopback. This API accepts trusted input and has no authentication. Do not expose it publicly.
 
@@ -69,11 +69,13 @@ Provide ISO timestamps with offsets. Search uses inclusive since and exclusive u
 
 ## Settings and cost
 
-Process variables override the optional root .env file, then defaults apply. Copy [.env.example](../.env.example) only if no .env exists. Restart after changes. APP_NAME sets the title. APP_ENV accepts development, test, staging or production. Keep DEBUG=false. LOG_LEVEL controls application JSON events, separate from Uvicorn.
+Process variables override ai-service/.env, which overrides the optional root .env, then defaults apply. See [service settings](.env.example). Copy [.env.example](../.env.example) only if no .env exists. Restart after changes. APP_NAME sets the title. APP_ENV accepts development, test, staging or production. Keep DEBUG=false. LOG_LEVEL controls application JSON events, separate from Uvicorn.
 
 LLM_PROVIDER=mock selects local extractive ranking. Selecting openai requires an approved API key in OPENAI_API_KEY and an appropriate OPENAI_MODEL. That option sends excerpts and questions to the provider and may incur per-token charges for each new eligible summary and answer, including retries. Check account pricing and limits before use. The adapter times out at 20 seconds per request and allows two retries. No paid call is necessary. EMBEDDING_MODE=local runs FastEmbed. fixture uses hashed terms only for tests.
 
 ## Persistent local PostgreSQL
+
+Prefer the [Compose walkthrough](../docs/TESTING.md). GET /health/live checks the process. GET /health/ready checks configured storage, returning 503 when unavailable. GET /health remains compatible. The Docker command below is an alternative. Do not run both on the same port.
 
 For an empty local database using Docker, choose a free loopback port and set POSTGRES_PASSWORD securely in your shell before running these commands. Use a URL-safe value. These commands create a named database container and volume. The local role owns the schema. Provision a separate restricted runtime role before deployment.
 

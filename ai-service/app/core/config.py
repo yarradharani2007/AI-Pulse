@@ -11,7 +11,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=REPO_ROOT / ".env",
+        env_file=(REPO_ROOT / ".env", REPO_ROOT / "ai-service" / ".env"),
         env_file_encoding="utf-8-sig",
         extra="ignore",  # Other services may share the root .env file.
         str_strip_whitespace=True,

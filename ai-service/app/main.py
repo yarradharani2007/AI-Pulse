@@ -10,6 +10,7 @@ from fastapi.responses import JSONResponse
 from pydantic import Field, model_validator
 
 from app.agent import build_agent
+from app.api.health import health_router
 from app.core.config import Settings
 from app.core.logging import configure, log
 from app.feeds import FEEDS, Collector
@@ -109,14 +110,7 @@ def create_app(settings):
             status_code=503, content={"detail": "Service temporarily unavailable"}
         )
 
-    @api.get("/health")
-    def health() -> dict[str, str]:
-        """Process liveness only."""
-        return {
-            "status": "healthy",
-            "service": "ai-pulse-ai-service",
-            "version": api.version,
-        }
+    api.include_router(health_router(settings, api.version))
 
     @api.post("/api/v1/ingestion")
     def ingest(body: Ingestion, request: Request) -> Report:

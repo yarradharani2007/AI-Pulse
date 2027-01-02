@@ -1,0 +1,19 @@
+name: ai-pulse-dev
+services:
+  ai-db:
+    image: pgvector/pgvector@sha256:e6d8e5e37ceb25639628e11ca011b90ff6f2b7beb9c2698b2575f3b0038a4c30
+    ports:
+      - "127.0.0.1:${AI_DB_PORT:-55432}:5432"
+    environment:
+      POSTGRES_DB: ai_pulse_ai
+      POSTGRES_USER: pulse_ai
+      POSTGRES_PASSWORD: ${AI_DB_PASSWORD:?Set AI_DB_PASSWORD in your shell}
+    volumes:
+      - ai-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pulse_ai -d ai_pulse_ai"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  ai-data:

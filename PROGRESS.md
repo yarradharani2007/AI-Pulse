@@ -1,8 +1,14 @@
 # AI Pulse progress
 
-**Phase 1 - AI service development** | 2026-12-30 | [Roadmap](ROADMAP.md) | [Development instructions](AGENTS.md)
+**Phase 1 - AI service development** | 2027-01-02 | [Roadmap](ROADMAP.md) | [Development instructions](AGENTS.md)
 
-**Next step: review the local Phase 1 checkpoint.** Phase 2 has not started. See the [runbook](ai-service/README.md) for reproducible tests.
+## Revised Phase 1 - Module 1.1 - 2027-01-02
+
+**Completed locally** on `feature/ai-service-foundation` from `79973fb`. Commit pending. Next is Module 1.2 database design and ER review, awaiting approval.
+
+Preserved existing APIs, added service settings, separate liveness and storage probes, local Compose and asynchronous tests. See [verification](docs/TESTING.md). Baseline 17 passed and two skipped. With two disposable PostgreSQL databases 22 passed and one live RSS test skipped. Ruff, pip check and focused mypy on health and config passed. No paid requests. Existing schema remains in use. Full application type checking and live RSS were outside this run.
+
+## Historical checkpoints under the previous plan
 
 ## Phase 1 - Module 1.1 - AI service foundation
 

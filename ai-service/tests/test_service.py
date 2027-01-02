@@ -86,7 +86,7 @@ def test_outage(client, monkeypatch):
 
 def test_health(client):
     assert client.get("/health").json()["status"] == "healthy"
-    assert len(client.get("/openapi.json").json()["paths"]) == 7
+    assert len(client.get("/openapi.json").json()["paths"]) == 9
     assert client.get("/docs").status_code == 200
 
 

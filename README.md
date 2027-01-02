@@ -1,8 +1,8 @@
 # AI Pulse
 
-An agentic AI intelligence platform that discovers, verifies, summarizes and delivers personalized AI updates using RAG, multi-agent workflows and automated data pipelines.
+An agentic AI intelligence platform that discovers, verifies, summarizes and delivers AI updates using RAG, multi-agent workflows and automated data pipelines.
 
-**Status** - The [independent Python service](ai-service/README.md) supports RSS ingestion, local vector search, extractive summaries, cited chat and on-demand digests. See the [implementation guide](docs/architecture/ai-service.md). The Java backend and web client are planned.
+**Status** - The [independent Python service](ai-service/README.md) supports RSS ingestion, local vector search, extractive summaries, cited chat and on-demand digests. See the [implementation guide](docs/architecture/ai-service.md). The FastAPI application backend and web client are planned.
 
 ## What a daily update will include
 
@@ -10,17 +10,17 @@ A reader will be able to browse model releases, developer tools and research pap
 
 ## Planned architecture
 
-This monorepo will keep each service independently testable. The browser will call Spring Boot, which will enforce access controls and call FastAPI over an internal API.
+This monorepo will keep each service independently testable. The browser will call the FastAPI application backend, which will enforce access controls and call the AI service over authenticated internal REST.
 
 | Component | Responsibility | Planned tools |
 | --- | --- | --- |
 | AI service | Ingest permitted feeds and APIs, normalize and deduplicate articles, rank and summarize news, retrieve evidence and answer questions | Python 3.12, FastAPI, Pydantic, LangChain, LangGraph, configurable LLM providers, Pytest |
-| Backend | Manage users, preferences, bookmarks, chat history, scheduled collection, digests and notifications | Java 21, Spring Boot, Spring Data JPA, Spring Security, JWT, Maven, Swagger/OpenAPI, JUnit, Mockito |
+| Backend | Manage users, preferences, bookmarks, chat history, scheduled collection, digests and notifications | Python 3.12, FastAPI, SQLAlchemy, Alembic, JWT, Argon2, RabbitMQ, Celery, Redis |
 | Frontend | Display the news dashboard, search, filters, article details and chat with citations | React, TypeScript, Vite, Tailwind CSS, React Router, TanStack Query, Vitest, Playwright |
 | Storage | Persist application data and article embeddings, cache frequently requested data where useful | PostgreSQL, pgvector, Redis |
 | Delivery | Run the services locally and validate changes in CI | Docker, Docker Compose, GitHub Actions |
 
-Retrieval-augmented generation (RAG) will use article embeddings to find relevant passages before generating an answer. The AI service will retain source URLs and dates so readers can check the evidence. Each database schema will have one migration owner, to be documented before migrations begin. Cloud hosting remains undecided.
+Retrieval-augmented generation (RAG) will use article embeddings to find relevant passages before generating an answer. The AI service will retain source URLs and dates so readers can check the evidence. Each service owns its own PostgreSQL database and credentials. Personalization is excluded. Cloud hosting remains undecided.
 
 ## Working with the repository
 
@@ -37,6 +37,8 @@ The last command shows which rule excludes a local environment file. No credenti
 Read [the development instructions](AGENTS.md) before contributing. Work on a feature branch and use conventional commits. Keep main stable by reviewing and testing changes before merging a pull request.
 
 ## Project documentation
+
+See [foundation decisions](docs/DECISIONS.md) and [verification](docs/TESTING.md).
 
 - [Architecture and request flows](docs/architecture/overview.md)
 - [Roadmap and completion criteria](ROADMAP.md)

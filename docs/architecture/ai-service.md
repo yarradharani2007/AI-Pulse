@@ -1,12 +1,12 @@
-﻿# Phase 1 decisions and execution flow
+# Phase 1 decisions and execution flow
 
 This records the implemented Python service. The [overview](overview.md) covers the eventual system. The [runbook](../../ai-service/README.md) contains setup and examples.
 
 ## Collection and publication
 
-FastAPI serves seven routes from app/main.py. Startup validates settings before accepting traffic. The lifespan owns the HTTP client and emits JSON startup and shutdown events. Application logs allow only fixed event names and exception types. Keep debug off. Avoid logging request bodies at the gateway.
+FastAPI serves nine routes from app/main.py. Startup validates settings before accepting traffic. The lifespan owns the HTTP client and emits JSON startup and shutdown events. Application logs allow only fixed event names and exception types. Keep debug off. Avoid logging request bodies at the gateway.
 
-The internal ingestion call is synchronous for this phase. A job queue would reduce latency for large batches but requires durable job state and recovery. Use small batches. The planned Java scheduler can initiate collection later. Provide a suitable timeout and inspect per-source failures. The service has no autonomous polling loop.
+The internal ingestion call is synchronous for this phase. A job queue would reduce latency for large batches but requires durable job state and recovery. Use small batches. The planned application scheduler can initiate collection later. Provide a suitable timeout and inspect per-source failures. The service has no autonomous polling loop.
 
 1. Collector fetches only configured HTTPS feeds concurrently. It uses per-process cooldowns, bounded retries on transient errors, timeouts and a response size limit. It reads only publisher-provided feed text. Review source terms before redistribution. One bad feed can coexist with successful results.
 2. Processing strips HTML and inline web links, normalizes tracking parameters, checks dates and filters topics. Exact URL identity catches repeated fetches. Near-duplicates use title and body word-set overlap within five days, with a numeric title guard. This inexpensive heuristic misses paraphrases that a semantic duplicate detector might find. Related URLs remain attached to the representative story. Grouping does not establish independent corroboration.
@@ -27,6 +27,6 @@ LangGraph state holds the request, normalized question, comparison flag, retriev
 
 ## Data ownership and operational limits
 
-Only the Python service migrates content.stories and content.chunks. Apply the numbered SQL migration explicitly. Do not let Spring Boot migrate this schema. A database administrator provisions vector where extension permissions are restricted. The Java backend will own app data, access control, schedules and digest delivery. The Python digest endpoint generates on-demand daily content only.
+Only the Python service migrates content.stories and content.chunks. Apply the numbered SQL migration explicitly. Do not let the application backend migrate this schema. A database administrator provisions vector where extension permissions are restricted. The FastAPI application backend will own app data, access control, schedules and digest delivery. The Python digest endpoint generates on-demand daily content only.
 
 The local single-worker design does not provide distributed locking, authentication, durable task retries, streaming, article refresh or automated source licensing checks. Use a trusted network. Keep the public gateway and production deployment separate from this phase.
